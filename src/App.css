@@ -1,0 +1,250 @@
+.app-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fixed-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-element {
+  position: absolute;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+  min-height: 100vh;
+  z-index: 1;
+}
+
+.dark-bg {
+  background: radial-gradient(circle at center, #2d0033 0%, #0d0015 100%);
+}
+
+.final-page {
+  background: linear-gradient(160deg, #1a0030 0%, #2d0050 40%, #0d001a 100%);
+  overflow-y: auto;
+}
+
+/* Landing Page */
+.landing-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(3rem, 10vw, 6rem);
+  color: var(--deep);
+  text-shadow: 3px 3px 0 var(--pink);
+  margin-bottom: 2rem;
+}
+
+.landing-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  color: var(--purple);
+  margin-bottom: 1rem;
+}
+
+.photo-strip {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 3rem 0;
+}
+
+.photo-card {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 5px solid var(--gold);
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(139, 0, 87, 0.3);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cake */
+.cake-container {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-svg {
+  width: min(350px, 80vw);
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.2));
+}
+
+.cake-instruction {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold);
+}
+
+/* Celebration & Gallery */
+.bday-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  background: linear-gradient(135deg, var(--gold), var(--pink), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 0% }
+  to { background-position: 200% }
+}
+
+.bday-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 8vw, 4rem);
+  color: var(--pink);
+  text-shadow: 0 0 20px rgba(255, 110, 180, 0.5);
+  margin-top: -10px;
+}
+
+.gallery-container {
+  margin-top: 3rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.gallery-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+}
+
+.gallery {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gallery-item-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  cursor: pointer;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid var(--glass-border);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.gallery-item-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.gallery-item-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item-wrapper:hover img {
+  transform: scale(1.1);
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(139, 0, 87, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item-wrapper:hover .photo-overlay {
+  opacity: 1;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.lightbox-img-wrapper {
+  background: white;
+  padding: 10px;
+  border-radius: 15px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.lightbox-img-wrapper img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 10px;
+  display: block;
+}
+
+.lightbox-caption {
+  padding: 15px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--deep);
+}
+
+.close-btn {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.inline { display: inline-block; }
+.mr-2 { margin-right: 0.5rem; }
+.mt-12 { margin-top: 3rem; }
